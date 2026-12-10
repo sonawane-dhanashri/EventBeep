@@ -1,3 +1,4 @@
+import copy
 from jobfeed.feed import search
 
 JOBS = [
@@ -25,3 +26,21 @@ def test_fresher_only_false_includes_senior_posts():
 
 def test_empty_filters_are_ignored():
     assert urls(search(JOBS, city="", role_contains="")) == ["u2", "u4", "u1"]
+
+def test_city_of_only_spaces_is_ignored():
+    assert urls(search(JOBS, city="   ")) == ["u2", "u4", "u1"]
+
+def test_same_day_posts_sort_by_id():
+    same_day = [
+        {"id": "J010", "company": "X", "title": "Analyst", "city": "Pune", "experience": "Fresher", "posted_on": "2026-11-05", "url": "x10"},
+        {"id": "J002", "company": "Y", "title": "Analyst", "city": "Pune", "experience": "Fresher", "posted_on": "2026-11-05", "url": "x2"},
+        {"id": "J001", "company": "Z", "title": "Analyst", "city": "Pune", "experience": "Fresher", "posted_on": "2026-11-04", "url": "x1"},
+        {"id": "J005", "company": "W", "title": "Analyst", "city": "Pune", "experience": "Fresher", "posted_on": "2026-11-05", "url": "x5"},
+    ]
+    assert urls(search(same_day)) == ["x2", "x5", "x10", "x1"]
+
+def test_input_list_is_not_changed():
+    before = copy.deepcopy(JOBS)
+    search(JOBS, city="bangalore", role_contains="analyst")
+    search(JOBS, fresher_only=False)
+    assert JOBS == before
