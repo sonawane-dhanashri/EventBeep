@@ -1,0 +1,62 @@
+1.
+read readme, issue.md, feed.py and the tests. dont change any file yet. never touch tests/ or data/. never rename functions or any variables
+
+2.
+backend track. but first make a fresh venv in the repo, install only pytest and run plain pytest -q. show me the output
+
+3.
+yes add pytest.ini in the repo root, nothing inside tests/. run plain pytest -q again and show me the output
+
+4.
+leave the cache, its fine. add a .gitignore in the root for .venv/ __pycache__/ .pytest_cache/. then git init and commit. dont start the backend yet
+
+5.
+dont change any file. show me every experience value and city value in data/jobs.json with counts. and how many jobs fresher_feed(load()) gives right now
+
+6.
+wait, delhi shows as New Delhi today? the alias key is lowercase "delhi" and you said it only works for lowercase. check again
+also dedupe runs before is_fresher in fresher_feed, so do all 64 even reach the filter?
+and navi mumbai -> mumbai in the alias table is wrong anyway, its a different city. dont change it, just note it
+dont fix anything yet
+
+7.
+ok makes sense. yes filter before dedupe, but in steps
+first just the 3 failing tests, smallest change each. show me the diff first
+after that the dedupe order as its own commit with a test. new test file is fine, dont edit test_feed.py
+keep the key as company + title + city like the docstring, and dont touch the navi mumbai alias
+
+8.
+go with normalize_city, bangalore and Bengaluru are the same city. put the navi mumbai side effect in notes
+commit this
+yes new test file goes in tests/
+
+9.
+commit this
+
+10.
+standard library only, no flask or fastapi
+but first build only the search function and commit it. no endpoint yet
+reuse the existing functions, dont rework any existing code
+
+11.
+2 small fixes in search:
+ignore city if its only spaces, same as empty
+same day posts sort by id
+add tests for these and one that the input list isnt changed. commit
+
+12.
+ok now the GET /jobs endpoint. other paths 404. add a test and commit
+
+13.
+write NOTES.md, max 10 lines. add only what we did
+update the README: tests pass now, and add how to run the server. commit
+
+14.
+leave the 501 and 127.0.0.1 as is for now
+notes has no "not done" line. what inputs would break this that arent in our data? list them, dont fix, and add a not done line to notes. commit
+
+15.
+in NOTES.md, split the not done line in two and keep only the important ones: 6 months, up to 2 years, intern matching inside other words, missing fields crash, fresher_only not on the endpoint. drop the rest. dont fix any code. commit
+
+16.
+make PROMPTS.txt with all my prompts from this session,
