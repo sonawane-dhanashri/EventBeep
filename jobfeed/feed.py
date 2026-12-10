@@ -35,4 +35,4 @@ def dedupe(jobs):
     return out
 
 def fresher_feed(jobs):
-    return [dict(j, city=normalize_city(j["city"])) for j in dedupe(jobs) if is_fresher(j)]
+    return [dict(j, city=normalize_city(j["city"])) for j in dedupe([j for j in jobs if is_fresher(j)])]
